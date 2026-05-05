@@ -1,0 +1,120 @@
+html,body{
+                height: 100%;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                overflow-x: hidden;
+
+            }
+            *{
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+            }
+            /* 1. Set the height for the carousel container */
+            .carouselbody{
+            display: flex;
+            justify-content: center; /* Centers horizontally */
+            align-items: center;     /* Centers vertically (if carouselbody has height) */
+            width: 100%;
+            }
+#carouselExampleAutoplaying {
+    width: 70vw; /* Control the width here instead */
+
+}
+            
+.carousel-item {
+    height: 70vh;
+    width: 70vw; /* Adjust this to your desired height */
+    overflow: hidden; /* Ensures no image parts bleed out */
+}
+
+/* 2. Force images to fill that space correctly */
+.carousel-item img {
+    height: 70vh;    /* Fills the 400px height of the container */
+    width: 70vw;     /* Keeps it 100% width */
+    object-fit:fill; /* Crops edges to maintain aspect ratio */
+    object-position: center; /* Keeps the focus on the middle of the image */
+}
+.navslbtn{
+    height: 6vh;
+    width: 6vw;
+    font-size: 2vh;
+    border-radius: 5px;
+}
+.regbtn{
+    height: 10vh;
+    width: 20vw;
+    font-size: 3vh;
+    border-radius: 5px;
+}
+
+.sbtn{
+    height: 25vh;
+    width: 25vw;
+    font-size: 4vh;
+    border: 3px solid #dc3545;
+    border-radius: 25px;
+}
+.sbtn:hover{
+        background-color: rgb(252, 60, 60);
+
+}
+.services{
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically (if services has height) */
+    width: 100%;
+   
+}
+
+.contactbg{
+    background-image: url('../images/contactbg.jpg');
+    background-size: cover; /* Ensures the image covers the container */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    height: 100vh; /* Full height of the viewport (optional) */
+    color: white; /* Optional: Set text color for readability */
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+.loginctn{
+    background-color: white;
+    width: 45vw;
+    height: 70vh;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.registerctn{
+    background-color: white;
+    width: 60vw;
+    height:fit-content;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.homebtn{
+    color: white;
+}
+.homebtn:hover{
+    color: white;
+}
+
+.btn.dashboardbtn{
+    height: 10vh;
+    width: 20vw;
+    font-size: 3vh;
+    border-radius: 5px;
+    color:#dc3545;
+    border:#dc3545 solid 2px;
+    transition: all 0.3s ease; /* Smooth transition for hover effects */
+}
+.btn.dashboardbtn:hover{
+    /* background-color:#dc3545;
+    color: white; */
+    background-color: white;
+    color:#dc3545;
+    transform: scale(1.1);
+
+
+}

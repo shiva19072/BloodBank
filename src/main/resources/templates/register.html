@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General User Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+<link rel="stylesheet" th:href="@{css/style.css}">
+<script th:src="@{js/script.js}"></script>
+</head>
+<body class="bg-body-tertiary">
+
+    <nav class="row navbar bg-dark bg-body-tertiary p-1" data-bs-theme="dark">
+    <div class="col justify-content-start">
+      <button class="homebtn btn fs-1" th:onclick="|window.location.href='@{/index}'|"><i class="bi bi-house-fill"></i></button>
+    </div>
+  <div class="col-8 container-fluid justify-content-start">
+    <a class="navbar-brand fs-3" href="#">
+      <img th:src="@{/images/icon2.png}" alt="Logo" width="60" height="60" class="d-inline-block align-text-center fs-1">
+      GS BloodBank Services
+    </a>
+  </div>
+</nav>
+
+ <div class="container my-2 w-100 d-flex justify-content-center align-items-center">
+
+    <div class="registerctn container-fluid border border-2 border-light-subtle rounded-3 p-3 border">
+
+        
+        <form class="col-10 py-3" th:action="@{/api/bloodbank/genusersregister}" method="post" id="genuserregisterForm" onsubmit="registergenuser(event)">
+
+            <div class="col-12 row mb-1">
+            <h5 class="col-12 display-6 fs-2 mb-3 d-flex justify-content-center align-items-center">General User Registration</h5>
+            <!-- <p class="col-12 form-text ms-3 mb-4 fs-6 d-flex justify-content-center align-items-center">Please enter your details</p> -->
+            </div> 
+
+            <div class="input-group mb-3">
+            <div class="form-floating">
+                 <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                 <label for="name">Your Name</label>
+            </div>
+            </div>
+
+            <div class="row mb-3">
+
+            <div class="col input-group">        
+            <span class="col-2 input-group-text d-flex justify-content-center">@</span>
+            <div class="col-10 form-floating">
+            <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+            <label for="username">Username</label>
+            </div>       
+            </div>
+           
+            <div class="col input-group">
+            <div class="col-10 form-floating flex-grow-1">
+                 <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                 <label for="password">Password</label>
+            </div>
+            <span class="col-2 input-group-text justify-content-center align-items-center d-flex">
+              <i class="bi bi-eye fs-4" id="eyeIcon" style="cursor: pointer; user-select: none;"></i>
+             </span>
+            </div>
+
+            </div>
+
+             <div class="input-group mb-3">           
+            <div class="form-floating">
+                <input type="email" class="form-control" id="mail" name="mail" placeholder="name@example.com" required>
+                <label for="mail">Email address</label>
+            </div>
+             </div>
+
+              <div class="row mb-3">
+             <div class="col input-group">
+            <div class="form-floating">
+                <input type="number" class="form-control" id="phonenumber" name="phonenumber" maxlength="10" minlength="10" required>
+                <label for="phonenumber">Phone Number</label>
+            </div>
+            </div>
+
+            <div class="col input-group">
+            <div class="form-floating">
+                <input type="date" class="form-control" id="dateofbirth" name="dateofbirth" placeholder="Birth Date" required>
+                <label for="dateofbirth">Date of Birth</label>
+            </div>
+            </div>
+         </div>
+            
+            <div class="row mb-3">
+                <div class="col">
+                    <div class="form-floating">
+                       <select class="form-select" id="gender" name="gender">
+                         <option selected>--Select Gender--</option>
+                         <option value="male">Male</option>
+                         <option value="female">Female</option>
+                         <option value="other">Other</option>
+                        </select>
+                       <label for="gender">Gender</label>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="form-floating">
+                       <select class="form-select" id="bloodgroup" name="bloodgroup">
+                         <option selected>--Select Blood Group--</option>
+                         <option value="A+">A+</option>
+                         <option value="A-">A-</option>
+                         <option value="B+">B+</option>
+                         <option value="B-">B-</option>
+                         <option value="AB+">AB+</option>
+                         <option value="AB-">AB-</option>
+                         <option value="O+">O+</option>
+                         <option value="O-">O-</option>
+                        </select>
+                       <label for="bloodgroup">Blood Group</label>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="input-group mb-3">
+                <div class="form-floating">
+                      <input type="number" class="form-control" id="governmentid" name="governmentid" placeholder="Government ID" max="999999999999" min="100000000000" required>
+                      <label for="governmentid">12 Digit Government ID</label>
+                </div>
+            </div>
+
+            <div class="input-group mb-3">
+           <button class="col-12 btn btn-success p-1 fs-5" type="submit">Submit</button>
+         </div>
+           
+
+
+        </form>
+      </div>
+    </div>
+ <script>
+
+    //post function
+        function registergenuser(event){
+            event.preventDefault();
+           
+                submitgenuserform(event);
+                 
+                console.log("Form submitted successfully!");
+
+            }
+        
+// submit 
+        function submitgenuserform(event){
+            event.preventDefault();
+            const registerForm = document.getElementById('genuserregisterForm');
+            const genuserdata = {
+
+          name: document.getElementById('name').value,
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value,
+          mail: document.getElementById('mail').value,
+          phonenumber: document.getElementById('phonenumber').value,
+          usertype: "general",
+          dateofbirth: document.getElementById('dateofbirth').value,
+          gender:document.getElementById('gender').value,
+          bloodgroup:document.getElementById('bloodgroup').value,
+          governmentid:document.getElementById('governmentid').value
+      };
+
+      // Send the form data as JSON to the server using fetch()
+      fetch('/api/bloodbank/genusersregister', {
+          method: 'POST',
+          headers: {
+              'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(genuserdata) // Convert JavaScript object to JSON string
+      })
+      .then(response => {
+          if (response.ok) {
+            console.log("user saved successfully!");
+            registerForm.reset(); // Clear the form fields
+          } else {
+              alert("Failed to save user. Please try again.");
+          }
+      })
+      .catch(error => {
+          console.error('Error:', error);
+      });
+        }
+
+
+        // Toggle password visibility
+    document.getElementById('eyeIcon').addEventListener('click', function() {
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            eyeIcon.classList.remove('bi-eye');
+            eyeIcon.classList.add('bi-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            eyeIcon.classList.remove('bi-eye-slash');
+            eyeIcon.classList.add('bi-eye');
+        }
+    });
+ </script>
+
+
+</body>
+</html>

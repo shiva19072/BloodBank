@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<script th:src="@{/js/script.js}"></script>
+<style>
+    .nav-pills .nav-link.active ,.nav-pills .show > .nav-link{
+        background-color: #dc3545; /* Bootstrap's danger color */
+        color: white;
+    }
+    
+
+</style>
+</head>
+<body class="bg-body-tertiary">
+
+  <nav class="row navbar bg-dark bg-body-tertiary p-1" data-bs-theme="dark">
+    
+      <div class="col-1 justify-content-start">
+      <button class="homebtn btn fs-1" th:onclick="|window.location.href='@{/index}'|"><i class="bi bi-house-fill"></i></button>
+    </div>
+
+  <div class="col-7 container-fluid justify-content-start">
+    <a class="navbar-brand fs-1" href="#">
+      <img th:src="@{/images/icon2.png}" alt="Logo" width="60" height="60" class="d-inline-block align-text-center fs-1">
+      GS BloodBank Services
+    </a>
+  </div>
+
+  <div class="col-4 hstack d-flex justify-content-start align-items-center">
+    <div class="col d-flex justify-content-start align-items-center">
+    <span class="col-8 navbar-text fs-2">
+      Welcome, <span th:text="${username}"></span>!
+    </span>
+    </div>
+    <div class="col-4 d-flex justify-content-start align-items-center">
+    <form th:action="@{/logout}" method="post">
+      <button class="btn btn-outline-light" type="submit">Logout</button>
+    </form>
+    </div>
+
+  </div>
+
+</nav>
+
+<div class="container-fluid my-2 w-100 d-flex justify-content-center align-items-center">
+    <div class="dashboardctn container-fluid border border-2 border-light-subtle rounded-3 p-3 border">
+          
+      <!-- menu slider options -->
+<div class="row">
+
+<nav class="col-3">
+  <div class="vstack gap-2 nav nav-pills" id="nav-tab" role="tablist">
+    <button class="dashboardbtn btn btn-outline-danger nav-link active" id="nav-dashboard-tab" data-bs-toggle="tab" data-bs-target="#nav-dashboard" type="button" role="tab" aria-controls="nav-dashboard" aria-selected="false">Dashboard</button>
+    <button class="dashboardbtn btn btn-outline-danger nav-link" id="nav-donate-tab" data-bs-toggle="tab" data-bs-target="#nav-donate" type="button" role="tab" aria-controls="nav-donate" aria-selected="false">Donate</button>
+    <button class="dashboardbtn btn btn-outline-danger nav-link" id="nav-request-tab" data-bs-toggle="tab" data-bs-target="#nav-request" type="button" role="tab" aria-controls="nav-request" aria-selected="false">Request</button>
+    <button class="dashboardbtn btn btn-outline-danger nav-link" id="nav-history-tab" data-bs-toggle="tab" data-bs-target="#nav-history" type="button" role="tab" aria-controls="nav-history" aria-selected="false">Donation History</button>
+    <button class="dashboardbtn btn btn-outline-danger nav-link" id="nav-requests-tab" data-bs-toggle="tab" data-bs-target="#nav-requests" type="button" role="tab" aria-controls="nav-requests" aria-selected="false">Your Requests</button>
+    <button class="dashboardbtn btn btn-outline-danger nav-link" id="nav-settings-tab" data-bs-toggle="tab" data-bs-target="#nav-settings" type="button" role="tab" aria-controls="nav-settings" aria-selected="false">Settings</button>
+
+
+
+  </div>
+</nav>
+<!-- target conntent menu -->
+<div class="col-9 tab-content border border-2 border-light-subtle rounded-3 p-0" id="nav-tabContent" style="overflow: hidden;height: 75vh;">
+  
+  <!-- dashboard content -->
+  <div class="tab-pane fade show active" id="nav-dashboard" role="tabpanel" aria-labelledby="nav-dashboard-tab" tabindex="0">
+dashboard content
+     
+  </div>
+  
+  <!-- donate content -->
+  <div class="tab-pane fade" id="nav-donate" role="tabpanel" aria-labelledby="nav-donate-tab" tabindex="0">
+   
+    <div class="container-fluid border px-2 py-5" style="overflow-y:scroll; overflow-x: hidden;height: 75vh;">
+      
+      <h1 class="fs-2 mb-5 d-flex justify-content-center align-items-center">Available Blood Donation Venues</h1>
+    
+      <div class="mt-4 row row-cols-2">
+
+      <div class="col-5 card mb-3 mx-auto w-40 h-100">
+      <div class="row g-0">
+       <div class="col-md-4">
+      <img src="#" class="img-fluid rounded-start" alt="...">
+       </div>
+      <div class="col-md-8 p-2">
+      <div class="card-body">
+        <h5 class="card-title">THERESEAS BLOOD BANK</h5>
+         <ul class="list-group list-group-flush my-2 d-flex justify-content-start align-items-start">
+           <li class="list-group-item">Location: Erragada</li>
+           <li class="list-group-item">Contact: #1234567890</li>
+         </ul>
+         <button class="col-10 btn btn-dark d-flex justify-content-center mx-2" onclick="pickvenue('THERESEAS BLOOD BANK','Erragada')" data-bs-toggle="modal" data-bs-target="#venueModal">Book</button>
+       </div>
+      </div>
+      </div>
+     </div>
+
+     <div class="col-5 card mb-3 mx-auto w-40 h-100">
+      <div class="row g-0">
+       <div class="col-md-4">
+      <img src="..." class="img-fluid rounded-start" alt="...">
+       </div>
+      <div class="col-md-8 p-2">
+      <div class="card-body">
+        <h5 class="card-title">VIVEKANANDA BLOOD BANK</h5>
+         <ul class="list-group list-group-flush my-2 d-flex justify-content-start align-items-start">
+           <li class="list-group-item">Location: Mehdipatnam</li>
+           <li class="list-group-item">Contact: #1234567890</li>
+         </ul>
+         <button class="col-10 btn btn-dark d-flex justify-content-center mx-2" onclick="pickvenue('VIVEKANANDA BLOOD BANK','Mehdipatnam')" data-bs-toggle="modal" data-bs-target="#venueModal">Book</button>
+       </div>
+      </div>
+      </div>
+     </div>
+
+     <div class="col-5 card mb-3 mx-auto w-40 h-100">
+      <div class="row g-0">
+       <div class="col-md-4">
+      <img src="..." class="img-fluid rounded-start" alt="...">
+       </div>
+      <div class="col-md-8 p-2">
+      <div class="card-body">
+        <h5 class="card-title">DECCAN BLOOD CENTER</h5>
+         <ul class="list-group list-group-flush my-2 d-flex justify-content-start align-items-start">
+           <li class="list-group-item">Location: Ameerpet</li>
+           <li class="list-group-item">Contact: #1234567890</li>
+         </ul>
+         <button class="col-10 btn btn-dark d-flex justify-content-center mx-2" onclick="pickvenue('DECCAN BLOOD CENTER','Ameerpet')" data-bs-toggle="modal" data-bs-target="#venueModal">Book</button>
+       </div>
+      </div>
+      </div>
+     </div>
+
+     <div class="col-5 card mb-3 mx-auto w-40 h-100">
+      <div class="row g-0">
+       <div class="col-md-4">
+      <img src="..." class="img-fluid rounded-start" alt="...">
+       </div>
+      <div class="col-md-8 p-2">
+      <div class="card-body">
+        <h5 class="card-title">SANJEEV BLOOD BANK</h5>
+         <ul class="list-group list-group-flush my-2 d-flex justify-content-start align-items-start">
+           <li class="list-group-item">Location: RTC X ROADS</li>
+           <li class="list-group-item">Contact: #1234567890</li>
+         </ul>
+         <button class="col-10 btn btn-dark d-flex justify-content-center mx-2" onclick="pickvenue('SANJEEV BLOOD BANK','RTC X ROADS')" data-bs-toggle="modal" data-bs-target="#venueModal">Book</button>
+       </div>
+      </div>
+      </div>
+     </div>
+
+     <div class="col-5 card mb-3 mx-auto w-40 h-100">
+      <div class="row g-0">
+       <div class="col-md-4">
+      <img src="..." class="img-fluid rounded-start" alt="...">
+       </div>
+      <div class="col-md-8 p-2">
+      <div class="card-body">
+        <h5 class="card-title">LIFE BLOOD CENTER</h5>
+         <ul class="list-group list-group-flush my-2 d-flex justify-content-start align-items-start">
+           <li class="list-group-item">Location: Miyapur</li>
+           <li class="list-group-item">Contact: #1234567890</li>
+         </ul>
+         <button class="col-10 btn btn-dark d-flex justify-content-center mx-2" onclick="pickvenue('LIFE BLOOD CENTER','Miyapur')" data-bs-toggle="modal" data-bs-target="#venueModal">Book</button>
+       </div>
+      </div>
+      </div>
+     </div>
+
+     <div class="col-5 card mb-3 mx-auto w-40 h-100">
+      <div class="row g-0">
+       <div class="col-md-4">
+      <img src="..." class="img-fluid rounded-start" alt="...">
+       </div>
+      <div class="col-md-8 p-2">
+      <div class="card-body">
+        <h5 class="card-title">AAYUSH BLOOD CENTER</h5>
+         <ul class="list-group list-group-flush my-2 d-flex justify-content-start align-items-start">
+           <li class="list-group-item">Location: Kukatpally</li>
+           <li class="list-group-item">Contact: #1234567890</li>
+         </ul>
+         <button class="col-10 btn btn-dark d-flex justify-content-center mx-2" onclick="pickvenue('AAYUSH BLOOD CENTER','Kukatpally')" data-bs-toggle="modal" data-bs-target="#venueModal">Book</button>
+       </div>
+      </div>
+      </div>
+     </div>
+
+     
+     <div class="modal fade" id="venueModal" tabindex="-1" aria-labelledby="venueModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="venueModalLabel">Book Venue</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form action="">
+          <div class="mb-4">
+           <label for="venueInput" class="form-label">Venue:</label>
+            <input type="text" id="venueInput" class="form-control-plaintext" readonly>
+          </div>
+          <div class="mb-4">
+            <label for="locationInput" class="form-label">Location:</label> 
+            <input type="text" id="locationInput" class="form-control-plaintext" readonly>
+          </div>
+          <div class="mb-4">
+            <label for="dateInput" class="form-label">Date:</label> 
+            <input type="date" id="dateInput" class="form-control">
+          </div>
+          
+           <button type="button" class="col-10 d-flex justify-content-center btn btn-success mx-auto mt-4" onclick="bookdonation()">Confirm</button>
+        </form>
+      </div>
+       
+    </div>
+  </div>
+</div>
+
+
+   
+   
+
+
+   </div>
+     
+      </div>
+        
+      <!--donatecontent-->
+    </div>
+  
+ <!-- request content -->
+    <div class="tab-pane fade" id="nav-request" role="tabpanel" aria-labelledby="nav-request-tab" tabindex="0">
+   
+      <div class="container-fluid border p-5" style="overflow-y:scroll; overflow-x: hidden;height: 75vh;">
+        <h1 class="fs-2 mb-5 d-flex justify-content-center align-items-center">Request Blood</h1>
+         <form action="">
+          
+          <div class="row mb-3">
+
+           <div class="col input-group">
+            <div class="form-floating">
+                 <input type="number" class="form-control" id="patientid" placeholder="Patient ID" required>
+                 <label for="patientid">Patient ID</label>
+            </div>
+            </div>
+
+            <div class="col input-group">
+            <div class="form-floating">
+                 <input type="number" class="form-control" id="patientgovernmentid" placeholder="Government ID" required>
+                 <label for="patientgovernmentid">Patient Government ID</label>
+            </div>
+            </div>
+
+         </div>
+
+
+         <div class="input-group mb-3">
+            <div class="form-floating">
+                 <input type="text" class="form-control" id="patientname" placeholder="Patient Name" required>
+                 <label for="patientname">Patient Name</label>
+            </div>
+         </div>
+
+<div class="row mb-3">
+
+           <div class="col input-group">
+               <div class="form-floating">
+                 <input type="number" class="form-control" id="patientage" placeholder="Patient Age" required>
+                 <label for="patientage">Patient Age</label>
+               </div>
+            </div>
+
+           <div class="col input-group">
+
+                    <div class="form-floating">
+                       <select class="form-select" id="patientgender">
+                         <option selected>--Select Gender--</option>
+                         <option value="male">Male</option>
+                         <option value="female">Female</option>
+                         <option value="other">Other</option>
+                        </select>
+                       <label for="patientgender">Gender</label>
+                    </div>
+            </div>
+
+            <div class="col input-group">
+                    <div class="form-floating">
+                       <select class="form-select" id="patientbloodgroup">
+                         <option selected>--Select Blood Group--</option>
+                         <option value="A+">A+</option>
+                         <option value="A-">A-</option>
+                         <option value="B+">B+</option>
+                         <option value="B-">B-</option>
+                         <option value="AB+">AB+</option>
+                         <option value="AB-">AB-</option>
+                         <option value="O+">O+</option>
+                         <option value="O-">O-</option>
+                        </select>
+                       <label for="patientbloodgroup">Blood Group</label>
+                    </div>
+            </div>
+
+ </div>
+
+ <div class="row mb-3">
+       
+           <div class="col input-group">
+                    <div class="form-floating">
+                       <select class="form-select" id="bloodtype">
+                         <option selected>--Select Blood Type--</option>
+                         <option value="whole blood">Whole Blood</option>
+                         <option value="rbc">RBC</option>
+                         <option value="plasma">Plasma</option>
+                         <option value="platelets">Platelets</option>
+                        </select>
+                       <label for="bloodtype">Blood Type</label>
+                    </div>
+            </div>
+
+            <div class="col input-group">
+               <div class="form-floating">
+                 <input type="number" class="form-control" id="quantity" placeholder="Quantity" required max="100" min="1">
+                 <label for="quantity">Quantity</label>
+               </div>
+               <span class="input-group-text px-4">Units</span>
+            </div>
+ </div>
+
+ <div class="col input-group mb-3">
+               <div class="form-floating">
+                 <input type="text" class="form-control" id="diagnosis" placeholder="Diagnosis" required>
+                 <label for="diagnosis">Diagnosis</label>
+               </div>
+</div>
+
+ <div class="col input-group mb-3">
+               <div class="form-floating">
+                 <input type="text" class="form-control" id="concerneddoctorname" placeholder="Doctor Name" required>
+                 <label for="concerneddoctorname">ConcernedDoctor Name</label>
+               </div>
+  </div>
+
+<div class="col input-group mb-3">
+<div class="form-floating">
+  <textarea class="form-control" placeholder="LDelivery Address" id="deliveryaddress" style="height: 100px"></textarea>
+  <label for="deliveryaddress">Delivery Address</label>
+</div>
+</div>
+
+
+<div class="row mb-3">
+             <div class="col input-group">
+               <div class="form-floating">
+                  <input type="date" class="form-control" id="deliverydate" placeholder="Delivery Date" required>
+                  <label for="deliverydate">Delivery Date</label>
+               </div>
+             </div>
+  
+             <div class="col input-group">
+                <div class="form-floating">
+                   <select class="form-select" id="urgency">
+                     <option selected>--Select Urgency--</option>
+                     <option value="emergency">Emergency</option>
+                     <option value="normal">Normal</option>
+                   </select>
+                     <label for="urgency">Urgency</label>
+                    
+                 </div>
+             </div>
+</div>
+
+<button type="submit" class="col-10 btn btn-success d-flex justify-content-center mx-auto py-2 fs-6" onsubmit="requestblood()">Submit</button>
+
+</form>
+      </div>
+
+    </div>
+
+
+    <!-- target content -->
+</div>
+  
+  
+
+  <!-- slider -->
+</div>
+
+<!-- dashboardctn -->
+</div>
+<!-- container -->
+</div>
+
+    <!--dashboard ctn  -->
+    </div> 
+<!-- fluid container -->
+    </div>
+    
+    <script>
+      pickvenue = (venue,location) => {
+        event.preventDefault();
+        document.getElementById('venueInput').value = venue;
+        document.getElementById('locationInput').value = location;
+      }
+
+      bookdonation = (event) => {
+        event.preventDefault();
+        const venue = document.getElementById('venueInput').value;
+        const location = document.getElementById('locationInput').value;
+        const date = document.getElementById('dateInput').value;
+        // alert(`Your donation at ${venue}, ${location} has been booked!`);
+        console.log(`Booking confirmed for ${venue} located at ${location}` + ` on ${date}`);
+        const modalElement = document.getElementById('venueModal');
+        const modalInstance = bootstrap.Modal.getInstance(modalElement); 
+        modalInstance.hide();
+        // Here you can add code to send this data to the server or perform other actions as needed.
+      }
+    </script>
+
+</body>
+</html>
